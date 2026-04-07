@@ -1,0 +1,322 @@
+/* menu.css – 主菜单页面样式 */
+
+/* ── 页面基础 ─────────────────────────────────────────────────────── */
+.menu-body {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(26,94,56,.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(10,46,28,.8) 0%, transparent 50%),
+    var(--felt-deep);
+  min-height: 100vh;
+}
+
+/* ── 背景装饰花色 ─────────────────────────────────────────────────── */
+.bg-deco {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-suit {
+  position: absolute;
+  font-size: 8rem;
+  color: var(--gold);
+  opacity: .035;
+  user-select: none;
+  animation: floatSuit 22s ease-in-out infinite;
+  line-height: 1;
+}
+.bg-suit:nth-child(1) { top:  4%; left:  2%; font-size: 14rem; animation-delay:   0s; }
+.bg-suit:nth-child(2) { top: 62%; left:  6%; font-size:  8rem; animation-delay:  -6s; }
+.bg-suit:nth-child(3) { top: 15%; right: 4%; font-size: 11rem; animation-delay:  -9s; }
+.bg-suit:nth-child(4) { bottom: 8%; right:12%; font-size: 10rem; animation-delay: -14s; }
+.bg-suit:nth-child(5) { top: 42%; left: 42%; font-size:  7rem; opacity: .02; animation-delay:  -3s; }
+.bg-suit:nth-child(6) { bottom:30%; left: 22%; font-size: 6rem; opacity: .02; animation-delay: -18s; }
+.bg-suit:nth-child(7) { top: 78%; right:38%; font-size: 5rem; opacity: .02; animation-delay: -11s; }
+
+@keyframes floatSuit {
+  0%,100% { transform: translateY(0)    rotate(0deg); }
+  33%      { transform: translateY(-20px) rotate( 7deg); }
+  66%      { transform: translateY( 14px) rotate(-5deg); }
+}
+
+/* ── 语言切换（固定左上角） ──────────────────────────────────────── */
+.menu-lang-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+}
+
+/* ── 主容器 ──────────────────────────────────────────────────────── */
+.menu-page {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 28px 36px 28px 36px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── 标题英雄区 ───────────────────────────────────────────────────── */
+.menu-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 40px;
+  padding-left: 2vw;
+}
+
+.hero-suits {
+  font-size: 1.8rem;
+  letter-spacing: 16px;
+  color: var(--gold);
+  opacity: .5;
+  margin-bottom: 14px;
+  animation: heroSuitsIn .8s ease-out both;
+}
+
+@keyframes heroSuitsIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: .5; transform: translateX(0); }
+}
+
+.hero-title {
+  font-size: clamp(3.8rem, 7vw, 6.5rem);
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 8px;
+  text-shadow:
+    0 0 50px rgba(200,168,75,.4),
+    0 4px 20px rgba(0,0,0,.7);
+  line-height: 1;
+  margin-bottom: 10px;
+  animation: heroTitleIn .9s ease-out .1s both;
+}
+
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-subtitle {
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  color: var(--gold-light);
+  letter-spacing: 10px;
+  opacity: .75;
+  margin-bottom: 20px;
+  animation: heroTitleIn .9s ease-out .2s both;
+}
+
+.hero-tagline {
+  font-size: clamp(.8rem, 1.4vw, .95rem);
+  color: rgba(255,255,255,.3);
+  letter-spacing: 5px;
+  animation: heroTitleIn .9s ease-out .35s both;
+}
+
+/* ── 菜单按钮区（固定右下角） ────────────────────────────────────── */
+.menu-nav {
+  position: fixed;
+  right: 48px;
+  bottom: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+/* ── 单个菜单按钮 ─────────────────────────────────────────────────── */
+.menu-btn {
+  display: block;
+  width: 310px;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: var(--font);
+  background: rgba(0,0,0,.5);
+  border: 1.5px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
+  text-align: left;
+  overflow: hidden;
+  animation: menuBtnIn .55s ease-out both;
+}
+.menu-btn:nth-child(1) { animation-delay: .3s; }
+.menu-btn:nth-child(2) { animation-delay: .42s; }
+.menu-btn:nth-child(3) { animation-delay: .54s; }
+
+@keyframes menuBtnIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.menu-btn:hover {
+  transform: translateX(-7px) scale(1.02);
+}
+.menu-btn:active {
+  transform: translateX(-2px) scale(.97);
+}
+
+.menu-btn-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+}
+
+.menu-btn-icon {
+  font-size: 1.55rem;
+  flex-shrink: 0;
+  width: 34px;
+  text-align: center;
+  line-height: 1;
+}
+
+.menu-btn-labels {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.menu-btn-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .4px;
+}
+
+.menu-btn-sub {
+  font-size: .72rem;
+  color: rgba(255,255,255,.38);
+  letter-spacing: .4px;
+}
+
+.menu-btn-arrow {
+  color: rgba(255,255,255,.25);
+  font-size: .8rem;
+  flex-shrink: 0;
+  transition: color .18s, transform .18s;
+}
+.menu-btn:hover .menu-btn-arrow {
+  color: rgba(255,255,255,.75);
+  transform: translateX(5px);
+}
+
+.menu-btn-badge {
+  font-size: .62rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--c-red);
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: .3px;
+}
+
+/* 经典模式 — 金色主题 */
+.menu-btn--classic {
+  border-color: rgba(200,168,75,.25);
+}
+.menu-btn--classic .menu-btn-icon { color: var(--gold); }
+.menu-btn--classic:hover {
+  border-color: rgba(200,168,75,.7);
+  background: rgba(200,168,75,.1);
+  box-shadow: 0 8px 36px rgba(200,168,75,.22), inset 0 0 0 1px rgba(200,168,75,.15);
+}
+
+/* 狂热模式 — 红色主题 */
+.menu-btn--crazy {
+  border-color: rgba(211,47,47,.25);
+}
+.menu-btn--crazy .menu-btn-icon { font-size: 1.35rem; }
+.menu-btn--crazy:hover {
+  border-color: rgba(211,47,47,.65);
+  background: rgba(211,47,47,.1);
+  box-shadow: 0 8px 36px rgba(211,47,47,.22), inset 0 0 0 1px rgba(211,47,47,.15);
+}
+
+/* 游戏规则 — 蓝色主题 */
+.menu-btn--rules {
+  border-color: rgba(30,136,229,.25);
+}
+.menu-btn--rules .menu-btn-icon { color: #64b5f6; font-size: 1.3rem; }
+.menu-btn--rules:hover {
+  border-color: rgba(30,136,229,.65);
+  background: rgba(30,136,229,.1);
+  box-shadow: 0 8px 36px rgba(30,136,229,.22), inset 0 0 0 1px rgba(30,136,229,.15);
+}
+
+/* ── 菜单弹窗（规则 / 即将上线） ─────────────────────────────────── */
+.menu-modal {
+  max-width: 660px;
+  max-height: 82vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200,168,75,.3) transparent;
+}
+.menu-modal::-webkit-scrollbar { width: 5px; }
+.menu-modal::-webkit-scrollbar-thumb { background: rgba(200,168,75,.3); border-radius: 3px; }
+
+/* ── 规则内容 ─────────────────────────────────────────────────────── */
+.rules-body {
+  color: rgba(255,255,255,.82);
+  font-size: .9rem;
+  line-height: 1.75;
+}
+
+.rules-body h3 {
+  color: var(--gold);
+  font-size: .93rem;
+  font-weight: 700;
+  margin: 18px 0 7px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(200,168,75,.2);
+  letter-spacing: .4px;
+}
+.rules-body h3:first-child { margin-top: 0; }
+
+.rules-body p  { margin: 0 0 7px; }
+.rules-body ul,
+.rules-body ol { margin: 0 0 7px; padding-left: 20px; }
+.rules-body li { margin-bottom: 4px; }
+.rules-body strong { color: #fff; }
+.rules-body em    { color: var(--gold-light); font-style: normal; }
+
+.rules-hand-ranks {
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(200,168,75,.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: .82rem;
+  color: var(--gold-light);
+  letter-spacing: .3px;
+  line-height: 2;
+  margin: 6px 0;
+}
+
+/* 即将上线弹窗内容 */
+.coming-soon-body {
+  text-align: center;
+  padding: 24px 12px;
+}
+.coming-soon-icon { font-size: 3.2rem; margin-bottom: 14px; }
+.coming-soon-title {
+  font-size: 1.15rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.coming-soon-sub {
+  font-size: .85rem;
+  color: rgba(255,255,255,.4);
+}

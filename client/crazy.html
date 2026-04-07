@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Poker · 狂热模式</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/crazy.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header class="game-header">
+    <button class="btn-close-app" data-action="exit_game" id="btn-exit-game" title="返回主菜单">✕</button>
+    <button class="btn-rules-help" data-action="show_rules" title="游戏规则">?</button>
+    <!-- 语言切换 -->
+    <div class="lang-toggle">
+      <button class="lang-btn lang-btn--active" data-action="lang_toggle" data-lang="zh">中文</button>
+      <button class="lang-btn" data-action="lang_toggle" data-lang="en">EN</button>
+    </div>
+    <h1 class="game-title">♠ Air Poker <small>空气扑克</small> ♠</h1>
+    <!-- 狂热模式徽章 -->
+    <div style="text-align:center;margin-top:2px;">
+      <span class="crazy-mode-badge">🔥 CRAZY MODE</span>
+    </div>
+    <div class="score-bar">
+      <div class="score-box">
+        <span class="score-label" id="player-score-label">你的积分</span>
+        <span class="score-value" id="player-score">2000</span>
+      </div>
+      <div class="meta-box">
+        <div id="game-number">第 — 局</div>
+        <div id="round-number">回合 0 / 5</div>
+        <div id="min-bet-display">起始下注: 2</div>
+      </div>
+      <div class="score-box">
+        <span class="score-label" id="ai-score-label">AI 积分</span>
+        <span class="score-value" id="ai-score">2000</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Game board ── -->
+  <main class="game-board">
+
+    <!-- AI 手牌 -->
+    <section class="player-area ai-area">
+      <h2 id="ai-hand-title">AI 的手牌</h2>
+      <div class="hand-cards" id="ai-hands">
+        <p class="no-cards">等待发牌…</p>
+      </div>
+    </section>
+
+    <!-- 中央区域 -->
+    <div class="table-row">
+
+      <section class="center-area">
+
+        <div class="played-row">
+          <div class="played-slot">
+            <span class="played-label" id="ai-played-label">AI 出牌</span>
+            <div class="played-num played-num--empty" id="ai-played">—</div>
+          </div>
+          <div class="vs-text">VS</div>
+          <div class="played-slot">
+            <span class="played-label" id="player-played-label">你的出牌</span>
+            <div class="played-num played-num--empty" id="player-played">—</div>
+          </div>
+        </div>
+
+        <!-- 下注区域 -->
+        <div class="betting-area" id="betting-area" style="display:none">
+          <div class="pot-row">
+            <span><span id="pot-label">底池:</span> <strong id="pot-value">0</strong></span>
+            <span><span id="bet-label">当前注额:</span> <strong id="bet-value">0</strong></span>
+          </div>
+          <div class="base-bet-info" id="base-bet-display"></div>
+          <div class="bet-history" id="bet-history"></div>
+
+          <!-- 思考计时器 -->
+          <div id="timer-wrapper" class="timer-wrapper" style="display:none">
+            <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+            <div class="timer-meta">
+              <span class="timer-head" id="timer-head">⏱ 你的思考时间</span>
+              <span id="bet-timer" class="timer-sec">20</span>
+            </div>
+            <div id="timer-penalty-msg" class="timer-penalty-msg"></div>
+          </div>
+
+          <div class="betting-controls" id="betting-controls"></div>
+        </div>
+
+        <!-- 阶段操作按钮 -->
+        <div class="action-bar" id="action-bar">
+          <button class="btn btn--primary" data-action="new_game">开始游戏</button>
+        </div>
+
+        <!-- 组牌计时器（card_build 阶段） -->
+        <div id="build-timer-wrapper" class="timer-wrapper" style="display:none">
+          <div class="timer-track"><div class="timer-fill" id="build-timer-fill"></div></div>
+          <div class="timer-meta">
+            <span class="timer-head" id="build-timer-head">⏱ 选牌时间</span>
+            <span id="build-timer" class="timer-sec">20</span>
+          </div>
+          <div id="build-timer-penalty-msg" class="timer-penalty-msg"></div>
+        </div>
+
+        <div class="message-bar" id="game-message">欢迎来到狂热模式！</div>
+
+      </section>
+
+      <!-- 公示余牌侧栏 -->
+      <aside class="remainder-sidebar" id="remainder-sidebar" style="display:none">
+        <div class="remainder-title" id="remainder-title">公示余牌</div>
+        <div class="remainder-subtitle" id="remainder-subtitle">双方可见</div>
+        <div class="remainder-cards" id="remainder-cards"></div>
+      </aside>
+
+    </div><!-- .table-row -->
+
+    <!-- 玩家手牌 -->
+    <section class="player-area human-area">
+      <h2 id="player-hand-title">你的手牌</h2>
+      <div class="hand-cards" id="player-hands">
+        <p class="no-cards">等待发牌…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── 游戏记录（折叠条）── -->
+  <footer class="game-log-bar" id="game-log-bar" data-action="expand_log">
+    <span class="glb-icon">📋</span>
+    <span class="glb-title" id="log-title">游戏记录</span>
+    <span class="glb-preview" id="game-log-preview"></span>
+    <span class="glb-expand-hint">▲</span>
+  </footer>
+
+  <!-- ── 游戏记录（展开面板）── -->
+  <div class="game-log-panel" id="game-log-panel" style="display:none">
+    <div class="glp-header">
+      <span class="glp-title" id="log-title-panel">游戏记录</span>
+      <button class="glp-close" data-action="collapse_log">✕</button>
+    </div>
+    <div class="glp-body" id="game-log"></div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ── 弹窗 ── -->
+<div id="modal-overlay" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-title"  id="modal-title"></div>
+    <div class="modal-body"   id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- 脚本加载顺序：依赖项优先 -->
+<script src="js/constants.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/hand-evaluator.js"></script>
+<script src="js/crazy-engine.js"></script>
+<script src="js/crazy-ai.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/crazy-renderer.js"></script>
+<script src="js/crazy-event-handlers.js"></script>
+<script src="js/crazy-main.js"></script>
+</body>
+</html>

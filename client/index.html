@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Poker · 空气扑克</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="menu-body">
+
+<!-- 背景装饰花色 -->
+<div class="bg-deco" aria-hidden="true">
+  <span class="bg-suit">♠</span>
+  <span class="bg-suit">♥</span>
+  <span class="bg-suit">♦</span>
+  <span class="bg-suit">♣</span>
+  <span class="bg-suit">♠</span>
+  <span class="bg-suit">♦</span>
+  <span class="bg-suit">♣</span>
+</div>
+
+<!-- 语言切换（左上角） -->
+<div class="lang-toggle menu-lang-toggle">
+  <button class="lang-btn" data-lang="zh" onclick="setMenuLang('zh')">中文</button>
+  <button class="lang-btn" data-lang="en" onclick="setMenuLang('en')">EN</button>
+</div>
+
+<!-- 主内容 -->
+<div class="menu-page">
+
+  <!-- 标题英雄区 -->
+  <div class="menu-hero">
+    <div class="hero-suits">♠ &nbsp; ♥ &nbsp; ♦ &nbsp; ♣</div>
+    <h1 class="hero-title">AIR POKER</h1>
+    <p class="hero-subtitle" id="hero-subtitle">空气扑克</p>
+    <p class="hero-tagline" id="hero-tagline">策略 · 博弈 · 心理战</p>
+  </div>
+
+  <!-- 菜单按钮（右下角固定定位） -->
+  <nav class="menu-nav" aria-label="主菜单">
+
+    <button class="menu-btn menu-btn--classic" onclick="location.href='game.html'">
+      <div class="menu-btn-inner">
+        <span class="menu-btn-icon">♠</span>
+        <div class="menu-btn-labels">
+          <span class="menu-btn-title" id="label-classic">经典对战</span>
+          <span class="menu-btn-sub" id="sub-classic">Classic Mode</span>
+        </div>
+        <span class="menu-btn-arrow">▶</span>
+      </div>
+    </button>
+
+    <button class="menu-btn menu-btn--crazy" onclick="location.href='crazy.html'">
+      <div class="menu-btn-inner">
+        <span class="menu-btn-icon">🔥</span>
+        <div class="menu-btn-labels">
+          <span class="menu-btn-title" id="label-crazy">狂热模式</span>
+          <span class="menu-btn-sub" id="sub-crazy">Crazy Mode</span>
+        </div>
+        <span class="menu-btn-arrow">▶</span>
+      </div>
+    </button>
+
+    <button class="menu-btn menu-btn--rules" onclick="showRules()">
+      <div class="menu-btn-inner">
+        <span class="menu-btn-icon">📖</span>
+        <div class="menu-btn-labels">
+          <span class="menu-btn-title" id="label-rules">游戏规则</span>
+          <span class="menu-btn-sub" id="sub-rules">Game Rules</span>
+        </div>
+        <span class="menu-btn-arrow">▶</span>
+      </div>
+    </button>
+
+  </nav>
+</div><!-- .menu-page -->
+
+<!-- 弹窗遮罩 -->
+<div id="menu-overlay" class="modal-overlay" onclick="if(event.target===this)closeMenuModal()">
+  <div class="modal menu-modal">
+    <div class="modal-title" id="menu-modal-title"></div>
+    <div class="modal-body"  id="menu-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn--ghost" id="btn-close-modal" onclick="closeMenuModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/i18n.js"></script>
+<script>
+  'use strict';
+
+  const I = AirPoker.I18n;
+
+  // ── 初始化语言 ────────────────────────────────────────────────────
+  (function init() {
+    const lang = I.getLang(); // 已从 localStorage 自动恢复
+    _applyLang(lang);
+  })();
+
+  // ── 语言切换 ──────────────────────────────────────────────────────
+  function setMenuLang(lang) {
+    I.setLang(lang);           // 同步保存到 localStorage
+    _applyLang(lang);
+  }
+
+  function _applyLang(lang) {
+    // 更新 <html lang> 属性
+    document.getElementById('html-root').lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+    // 更新按钮激活状态
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('lang-btn--active', b.dataset.lang === lang);
+    });
+
+    // 更新文字内容
+    document.getElementById('hero-tagline').textContent  = I.t('menuTagline');
+    document.getElementById('label-classic').textContent = I.t('menuClassic');
+    document.getElementById('label-crazy').textContent   = I.t('menuCrazy');
+    document.getElementById('label-rules').textContent   = I.t('menuRules');
+
+    // 副标题始终双语展示，无需切换
+    document.getElementById('btn-close-modal').textContent = I.t('cancelBtn');
+  }
+
+  // ── 弹窗控制 ──────────────────────────────────────────────────────
+  function closeMenuModal() {
+    document.getElementById('menu-overlay').style.display = 'none';
+  }
+
+  function _openModal(title, bodyHtml) {
+    document.getElementById('menu-modal-title').textContent = title;
+    document.getElementById('menu-modal-body').innerHTML    = bodyHtml;
+    document.getElementById('btn-close-modal').textContent  = I.t('cancelBtn');
+    document.getElementById('menu-overlay').style.display   = 'flex';
+  }
+
+  // ── 游戏规则弹窗 ──────────────────────────────────────────────────
+  function showRules() {
+    const lang = I.getLang();
+    const body = lang === 'zh' ? _rulesZH() : _rulesEN();
+    _openModal(I.t('menuRules'), body);
+  }
+
+  function _rulesZH() {
+    return `<div class="rules-body">
+
+      <h2 style="color:var(--gold-light);margin-bottom:14px;font-size:1rem">♠ 经典模式</h2>
+
+      <h3>核心概念</h3>
+      <p>每人各有 <strong>5</strong> 张「数字牌」，每张由 5 张扑克牌组成一个牌型。前 3 张为 <em>明牌</em>（对手可见总点数），后 2 张为 <em>暗牌</em>（隐藏）。游戏开始前可提前查看最多 2 张暗牌的构成。</p>
+
+      <h3>每回合流程</h3>
+      <ol>
+        <li><strong>选牌</strong>：各选一张尚未出过的数字牌</li>
+        <li><strong>底注</strong>：双方自动各投入底注进入底池</li>
+        <li><strong>下注</strong>：追注 / 跟注 / 开牌 / 投降（限时 <strong>20 秒</strong>）</li>
+        <li><strong>结算</strong>：点数高者赢底池；平局各拿一半</li>
+      </ol>
+
+      <h3>底注递增</h3>
+      <p>下一回合底注 = 本回合底池 ÷ 2（不低于本关起始底注）。</p>
+
+      <h3>余牌 &amp; 败者特权</h3>
+      <ul>
+        <li>发完 52 张牌后若有余牌（≤ 2 张），翻面双方可见</li>
+        <li>每回合结束，败者可查看胜者那张牌的完整构成</li>
+      </ul>
+
+      <h3>牌型大小</h3>
+      <p class="rules-hand-ranks">
+        皇家同花顺 ＞ 同花顺 ＞ 四条 ＞ 葫芦 ＞ 同花 ＞ 顺子 ＞ 三条 ＞ 两对 ＞ 一对 ＞ 高牌
+      </p>
+
+      <hr style="border-color:rgba(255,255,255,.1);margin:18px 0">
+      <h2 style="color:#ff8a80;margin-bottom:14px;font-size:1rem">🔥 狂热模式</h2>
+
+      <h3>手牌 &amp; 选牌</h3>
+      <p>每局各发 <strong>10</strong> 张手牌，共 5 回合。每回合从手中选 <strong>5</strong> 张组成数字牌，剩余 5 张保留至下回合。</p>
+
+      <h3>补牌节奏</h3>
+      <ul>
+        <li>第 1–3 回合结算后：各补 <strong>5</strong> 张（恢复至 10 张）</li>
+        <li>第 4 回合结算后：不再补牌</li>
+        <li>第 5 回合：手中剩余 5 张全部自动选中</li>
+        <li>若补牌后牌库 ≤ 2 张：余牌翻面公示</li>
+      </ul>
+
+      <h3>选牌计时 &amp; 保密</h3>
+      <ul>
+        <li>玩家选牌限时 <strong>20 秒</strong>，超时按秒扣分</li>
+        <li>对手手牌构成全程保密，仅知总点数</li>
+      </ul>
+
+      <hr style="border-color:rgba(255,255,255,.1);margin:18px 0">
+      <h2 style="color:var(--gold);margin-bottom:14px;font-size:1rem">🏆 闯关模式</h2>
+      <p>两种模式均支持闯关。共 <strong>5</strong> 关，赢得本局即晋级，积分带入下一关：</p>
+      <ul>
+        <li>第 1 关：AI <strong>5000</strong> · 底注 50</li>
+        <li>第 2 关：AI <strong>10000</strong> · 底注 100</li>
+        <li>第 3 关：AI <strong>20000</strong> · 底注 200</li>
+        <li>第 4 关：AI <strong>50000</strong> · 底注 400</li>
+        <li>第 5 关：AI <strong>50000</strong> · 底注 800</li>
+      </ul>
+      <p>通关全部 5 关即获最终胜利！</p>
+    </div>`;
+  }
+
+  function _rulesEN() {
+    return `<div class="rules-body">
+
+      <h2 style="color:var(--gold-light);margin-bottom:14px;font-size:1rem">♠ Classic Mode</h2>
+
+      <h3>Setup</h3>
+      <ul>
+        <li>Standard 52-card deck · <strong>5000</strong> pts each</li>
+        <li><strong>5</strong> rounds per game; win to advance a challenge level</li>
+        <li>First round ante: <strong>50</strong>, min raise: <strong>10</strong></li>
+      </ul>
+
+      <h3>Number Cards</h3>
+      <p>Each player holds 5 number cards, each built from 5 poker cards forming a hand.</p>
+      <ul>
+        <li>First <strong>3</strong> are <em>face-up</em>: opponent sees total</li>
+        <li>Last <strong>2</strong> are <em>face-down</em>; peek up to <strong>2</strong> before play</li>
+      </ul>
+
+      <h3>Round Flow</h3>
+      <ol>
+        <li><strong>Select</strong>: Choose one unplayed card each</li>
+        <li><strong>Ante</strong>: Both auto-pay the ante</li>
+        <li><strong>Bet</strong>: Raise / Call / Show / Surrender</li>
+        <li><strong>Settle</strong>: Higher number wins; tie splits pot</li>
+      </ol>
+
+      <h3>Hand Rankings</h3>
+      <p class="rules-hand-ranks">
+        Royal Flush ＞ Straight Flush ＞ Four of a Kind ＞ Full House ＞ Flush ＞ Straight ＞ Three of a Kind ＞ Two Pair ＞ One Pair ＞ High Card
+      </p>
+
+      <h3>Special Rules</h3>
+      <ul>
+        <li>⏱ 20s timer; overtime deducts min raise/sec</li>
+        <li>Next ante = last pot ÷ 2</li>
+        <li>2 public cards revealed after dealing 50</li>
+        <li>Loser sees winner's hand after each round</li>
+      </ul>
+
+      <hr style="border-color:rgba(255,255,255,.1);margin:18px 0">
+      <h2 style="color:#ff8a80;margin-bottom:14px;font-size:1rem">🔥 Crazy Mode</h2>
+
+      <h3>Hand Building</h3>
+      <p>Start each game with <strong>10</strong> cards; pick <strong>5</strong> per round to form your number card; keep the rest.</p>
+
+      <h3>Dealing</h3>
+      <ul>
+        <li>After rounds 1–3: receive <strong>5</strong> new cards (back to 10)</li>
+        <li>If ≤ 2 remain after round 3's deal: they become public</li>
+        <li>No deal after round 4; round 5 auto-selects your kept 5</li>
+      </ul>
+
+      <h3>Opponent Secrecy</h3>
+      <p>You never see the opponent's composition — only the result and their total number.</p>
+
+      <hr style="border-color:rgba(255,255,255,.1);margin:18px 0">
+      <h2 style="color:var(--gold);margin-bottom:14px;font-size:1rem">🏆 Challenge Mode</h2>
+      <p><strong>5 levels</strong> total — win a game to advance with your score vs a stronger AI:</p>
+      <ul>
+        <li>Level 1: AI <strong>5000</strong> · ante 50</li>
+        <li>Level 2: AI <strong>10000</strong> · ante 100</li>
+        <li>Level 3: AI <strong>20000</strong> · ante 200</li>
+        <li>Level 4: AI <strong>50000</strong> · ante 400</li>
+        <li>Level 5: AI <strong>50000</strong> · ante 800</li>
+      </ul>
+      <p>Clear all 5 to claim final victory!</p>
+    </div>`;
+  }
+</script>
+
+</body>
+</html>

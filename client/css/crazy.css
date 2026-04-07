@@ -1,0 +1,292 @@
+/* crazy.css – 狂热模式专属样式：手牌选择界面 */
+
+/* ── 手牌卡片容器 ─────────────────────────────────────────────────── */
+.hand-builder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 10px;
+  width: 100%;
+}
+
+.hb-label-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .82rem;
+  color: var(--gold-light);
+}
+
+.hb-counter {
+  font-size: .88rem;
+  color: rgba(255,255,255,.55);
+  font-weight: 600;
+}
+
+.hb-counter strong {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* ── 手牌行 ──────────────────────────────────────────────────────── */
+.hb-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* ── 单张手牌槽 ──────────────────────────────────────────────────── */
+.hc-slot {
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform .12s;
+}
+
+.hc-slot:active { transform: scale(.93); }
+
+/* 实际卡片外观 */
+.hc {
+  width: 68px;
+  height: 96px;
+  background: var(--card-bg);
+  border: 2px solid rgba(0,0,0,.12);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color .14s, box-shadow .14s, transform .14s;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.hc-rank {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #111;
+  line-height: 1;
+}
+
+.hc-suit {
+  font-size: 1.65rem;
+  color: #111;
+  line-height: 1;
+}
+
+/* 红色花色 */
+.hc--red .hc-rank,
+.hc--red .hc-suit {
+  color: var(--red);
+}
+
+/* 选中状态：金色边框 + 上浮 */
+.hc-slot--selected .hc {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(200,168,75,.55), 0 5px 14px rgba(0,0,0,.4);
+  transform: translateY(-9px) scale(1.04);
+}
+
+.hc-slot--selected:active .hc {
+  transform: translateY(-7px) scale(1);
+}
+
+/* 悬停 */
+.hc-slot:not(.hc-slot--selected):not(.hc-slot--locked):hover .hc {
+  border-color: rgba(200,168,75,.45);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 10px rgba(0,0,0,.35);
+}
+
+/* 只读展示状态（下注/结算阶段保留手牌）*/
+.hc-slot--view {
+  cursor: default;
+  pointer-events: none;
+}
+.hc-slot--view .hc {
+  opacity: .82;
+}
+
+/* 锁定状态（5张已选满，此牌未被选中） */
+.hc-slot--locked {
+  cursor: not-allowed;
+}
+.hc-slot--locked .hc {
+  opacity: .4;
+  filter: grayscale(.5);
+}
+
+/* 新牌徽章 */
+.hc-new-badge {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  background: var(--c-green);
+  color: #fff;
+  font-size: .48rem;
+  font-weight: 800;
+  padding: 2px 4px;
+  border-radius: 4px;
+  letter-spacing: .3px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* 发牌动画（复用 game.css 中的 dealIn 关键帧） */
+.hc-slot--deal {
+  animation: dealIn .38s ease-out both;
+}
+
+/* ── 手牌预览区 ───────────────────────────────────────────────────── */
+.hb-preview {
+  min-height: 26px;
+  font-size: .9rem;
+  color: rgba(255,255,255,.4);
+  transition: color .2s;
+  text-align: center;
+}
+
+.hb-preview--ready {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+/* ── 确认按钮行 ───────────────────────────────────────────────────── */
+.hb-confirm-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hb-confirm-row .btn:disabled,
+.hb-confirm-row .btn[disabled] {
+  opacity: .35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── AI 手牌背面 ──────────────────────────────────────────────────── */
+.ai-backs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  padding: 4px 0;
+}
+
+.hc-back {
+  width: 68px;
+  height: 96px;
+  background: linear-gradient(135deg, #1a5e38, #0d3a22);
+  border: 2px solid rgba(200,168,75,.25);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: rgba(200,168,75,.2);
+  flex-shrink: 0;
+  animation: dealIn .38s ease-out both;
+}
+
+.ai-building-msg {
+  font-size: .82rem;
+  color: rgba(255,255,255,.4);
+  margin-top: 6px;
+  text-align: center;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* ── 狂热模式徽章（页头） ────────────────────────────────────────── */
+.crazy-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(211,47,47,.18);
+  border: 1px solid rgba(211,47,47,.4);
+  color: #ff8a80;
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: .5px;
+  margin-top: 6px;
+}
+
+/* ── 狂热模式回合结算弹窗 ────────────────────────────────────────── */
+.crr-layout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.crr-side {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  background: rgba(0,0,0,.25);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.crr-side--win  { border-color: rgba(67,160,71,.5); }
+.crr-side--lose { border-color: rgba(211,47,47,.4); }
+
+.crr-who {
+  font-size: .7rem;
+  color: rgba(255,255,255,.45);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.crr-sum {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.crr-hand {
+  font-size: .78rem;
+  color: rgba(255,255,255,.5);
+  margin-top: 4px;
+}
+
+.crr-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 80px;
+}
+
+.crr-pot {
+  font-size: .75rem;
+  color: rgba(255,255,255,.5);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.crr-pot strong {
+  color: var(--gold-light);
+  font-size: .95rem;
+}
+
+/* ── 已出牌信息面板（下注/结算阶段显示在手牌区）─────────────────── */
+.built-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(0,0,0,.2);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  min-width: 80px;
+}
